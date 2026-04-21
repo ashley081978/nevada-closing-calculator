@@ -1,0 +1,348 @@
+<style>
+  #ncc-wrap * { box-sizing: border-box; margin: 0; padding: 0; }
+  #ncc-wrap {
+    font-family: 'Georgia', serif;
+    background: #fff;
+    padding: 2rem 1.5rem;
+    max-width: 660px;
+    margin: 0 auto;
+    color: #1a1a1a;
+  }
+  #ncc-wrap .brand-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  #ncc-wrap .brand-name { font-size: 15px; font-weight: 600; color: #042C53; }
+  #ncc-wrap .brand-sub { font-size: 12px; color: #6b7280; margin-top: 2px; }
+  #ncc-wrap .badge {
+    font-size: 11px;
+    background: #E6F1FB;
+    color: #0C447C;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  #ncc-wrap .section-label {
+    font-size: 11px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  #ncc-wrap .price-display {
+    font-size: 36px;
+    font-weight: 700;
+    color: #042C53;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  #ncc-wrap input[type=range] {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    accent-color: #042C53;
+    cursor: pointer;
+  }
+  #ncc-wrap .toggle-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  #ncc-wrap .toggle-btn {
+    flex: 1;
+    padding: 9px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: #fff;
+    color: #6b7280;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  #ncc-wrap .toggle-btn.active {
+    background: #042C53;
+    color: #fff;
+    border-color: #042C53;
+  }
+  #ncc-wrap .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  @media (min-width: 480px) {
+    #ncc-wrap .cards-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  #ncc-wrap .metric-card {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    border: 1px solid #e5e7eb;
+  }
+  #ncc-wrap .metric-label { font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+  #ncc-wrap .metric-value { font-size: 19px; font-weight: 700; color: #1a1a1a; }
+  #ncc-wrap .metric-value.highlight { color: #185FA5; }
+  #ncc-wrap .breakdown-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  #ncc-wrap .breakdown-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #042C53;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  #ncc-wrap .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: 13px;
+  }
+  #ncc-wrap .breakdown-row:last-child { border-bottom: none; }
+  #ncc-wrap .breakdown-row .label { color: #6b7280; }
+  #ncc-wrap .breakdown-row .amount { font-weight: 600; color: #1a1a1a; }
+  #ncc-wrap .breakdown-row.total .label { font-weight: 600; color: #042C53; }
+  #ncc-wrap .breakdown-row.total .amount { color: #185FA5; font-size: 15px; }
+  #ncc-wrap .note {
+    font-size: 11px;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  #ncc-wrap .cta-bar {
+    background: #042C53;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #ncc-wrap .cta-text { font-size: 12px; color: #B5D4F4; margin-bottom: 2px; }
+  #ncc-wrap .cta-phone { font-size: 16px; font-weight: 700; color: #fff; }
+  #ncc-wrap .cta-btn {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  #ncc-wrap .cta-btn:hover { background: rgba(255,255,255,0.1); }
+  #ncc-wrap .lead-form-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  #ncc-wrap .lead-form-overlay.open { display: flex; }
+  #ncc-wrap .lead-modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  #ncc-wrap .lead-modal h3 { font-size: 18px; color: #042C53; margin-bottom: 6px; font-weight: 700; }
+  #ncc-wrap .lead-modal p { font-size: 13px; color: #6b7280; margin-bottom: 1.25rem; line-height: 1.5; }
+  #ncc-wrap .lead-modal input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-family: inherit;
+    color: #1a1a1a;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  #ncc-wrap .lead-modal input:focus { border-color: #042C53; }
+  #ncc-wrap .lead-modal .submit-btn {
+    width: 100%;
+    padding: 11px;
+    background: #042C53;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 4px;
+  }
+  #ncc-wrap .lead-modal .close-link {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #9ca3af;
+    cursor: pointer;
+  }
+  #ncc-wrap .thank-you { display: none; text-align: center; padding: 1rem 0; }
+  #ncc-wrap .thank-you .check { font-size: 36px; margin-bottom: 8px; }
+  #ncc-wrap .thank-you h3 { font-size: 17px; color: #042C53; margin-bottom: 6px; }
+  #ncc-wrap .thank-you p { font-size: 13px; color: #6b7280; }
+</style>
+
+<div id="ncc-wrap">
+
+  <div class="brand-bar">
+    <div>
+      <div class="brand-name">Ashley Oakes-Lazosky</div>
+      <div class="brand-sub">Broker/Owner · The Collection · 23 Years Experience</div>
+    </div>
+    <div class="badge">Nevada Closing Calculator</div>
+  </div>
+
+  <div class="section-label">Home price</div>
+  <div class="price-display" id="ncc-price-display">$470,000</div>
+  <input type="range" min="100000" max="1500000" step="5000" value="470000" id="ncc-slider">
+
+  <div class="section-label">I am the...</div>
+  <div class="toggle-row">
+    <button class="toggle-btn active" id="ncc-btn-buyer" onclick="nccSetRole('buyer')">Buyer</button>
+    <button class="toggle-btn" id="ncc-btn-seller" onclick="nccSetRole('seller')">Seller</button>
+  </div>
+
+  <div class="cards-grid" id="ncc-cards"></div>
+  <div id="ncc-breakdown"></div>
+
+  <p class="note">Estimates based on Nevada averages. Buyer costs: 2–5% of purchase price. Seller costs: 6–10% including commission. Property tax rate: ~0.48%. Actual amounts vary by lender, location, and negotiation. Consult your agent for a precise figure.</p>
+
+  <div class="cta-bar">
+    <div>
+      <div class="cta-text">Want a personalized estimate?</div>
+      <div class="cta-phone">702-281-1198</div>
+    </div>
+    <button class="cta-btn" onclick="nccOpenLead()">Get My Report ↗</button>
+  </div>
+
+</div>
+
+<!-- Lead Capture Modal -->
+<div class="lead-form-overlay" id="ncc-overlay">
+  <div class="lead-modal">
+    <div id="ncc-form-body">
+      <h3>Get your personalized estimate</h3>
+      <p>Ashley will send you a detailed closing cost breakdown for your specific situation — no obligation.</p>
+      <input type="text" id="ncc-name" placeholder="Your name" />
+      <input type="email" id="ncc-email" placeholder="Email address" />
+      <input type="tel" id="ncc-phone" placeholder="Phone (optional)" />
+      <button class="submit-btn" onclick="nccSubmit()">Send My Estimate</button>
+      <span class="close-link" onclick="nccCloseLead()">No thanks, I'll figure it out myself</span>
+    </div>
+    <div class="thank-you" id="ncc-thankyou">
+      <div class="check">✅</div>
+      <h3>You're all set!</h3>
+      <p>Ashley will be in touch shortly with your personalized Nevada closing cost estimate.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var nccRole = 'buyer';
+
+  function nccFmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+  window.nccSetRole = function(r) {
+    nccRole = r;
+    document.getElementById('ncc-btn-buyer').classList.toggle('active', r === 'buyer');
+    document.getElementById('ncc-btn-seller').classList.toggle('active', r === 'seller');
+    nccUpdate();
+  };
+
+  window.nccOpenLead = function() {
+    document.getElementById('ncc-overlay').classList.add('open');
+  };
+
+  window.nccCloseLead = function() {
+    document.getElementById('ncc-overlay').classList.remove('open');
+  };
+
+  window.nccSubmit = function() {
+    var name = document.getElementById('ncc-name').value.trim();
+    var email = document.getElementById('ncc-email').value.trim();
+    if (!name || !email) { alert('Please enter your name and email.'); return; }
+    // Replace the action URL below with your Carrd form endpoint, Mailchimp, ConvertKit, etc.
+    // For now it just shows the thank-you screen:
+    document.getElementById('ncc-form-body').style.display = 'none';
+    document.getElementById('ncc-thankyou').style.display = 'block';
+    setTimeout(function() {
+      document.getElementById('ncc-overlay').classList.remove('open');
+      document.getElementById('ncc-form-body').style.display = 'block';
+      document.getElementById('ncc-thankyou').style.display = 'none';
+      document.getElementById('ncc-name').value = '';
+      document.getElementById('ncc-email').value = '';
+      document.getElementById('ncc-phone').value = '';
+    }, 3000);
+  };
+
+  function nccUpdate() {
+    var price = parseInt(document.getElementById('ncc-slider').value);
+    document.getElementById('ncc-price-display').textContent = nccFmt(price);
+
+    if (nccRole === 'buyer') {
+      var low = price * 0.02, high = price * 0.05, mid = price * 0.035, tax = price * 0.0048;
+      document.getElementById('ncc-cards').innerHTML =
+        '<div class="metric-card"><div class="metric-label">Estimated low</div><div class="metric-value">' + nccFmt(low) + '</div></div>' +
+        '<div class="metric-card"><div class="metric-label">Estimated high</div><div class="metric-value">' + nccFmt(high) + '</div></div>' +
+        '<div class="metric-card"><div class="metric-label">Typical midpoint</div><div class="metric-value highlight">' + nccFmt(mid) + '</div></div>' +
+        '<div class="metric-card"><div class="metric-label">Annual property tax</div><div class="metric-value">' + nccFmt(tax) + '</div></div>';
+      document.getElementById('ncc-breakdown').innerHTML =
+        '<div class="breakdown-card"><div class="breakdown-title">Buyer closing cost breakdown</div>' +
+        '<div class="breakdown-row"><span class="label">Loan origination fee (0.5–1%)</span><span class="amount">' + nccFmt(price * 0.0075) + '</span></div>' +
+        '<div class="breakdown-row"><span class="label">Appraisal fee</span><span class="amount">$450</span></div>' +
+        '<div class="breakdown-row"><span class="label">Title &amp; escrow fees</span><span class="amount">' + nccFmt(price * 0.005) + '</span></div>' +
+        '<div class="breakdown-row"><span class="label">Home inspection</span><span class="amount">$400</span></div>' +
+        '<div class="breakdown-row"><span class="label">Recording fees</span><span class="amount">$125</span></div>' +
+        '<div class="breakdown-row"><span class="label">Prepaid taxes &amp; insurance</span><span class="amount">' + nccFmt(price * 0.008) + '</span></div>' +
+        '<div class="breakdown-row total"><span class="label">Total estimate (mid-range)</span><span class="amount">' + nccFmt(mid) + '</span></div></div>';
+    } else {
+      var mid = price * 0.08;
+      document.getElementById('ncc-cards').innerHTML =
+        '<div class="metric-card"><div class="metric-label">Estimated low</div><div class="metric-value">' + nccFmt(price * 0.06) + '</div></div>' +
+        '<div class="metric-card"><div class="metric-label">Estimated high</div><div class="metric-value">' + nccFmt(price * 0.10) + '</div></div>' +
+        '<div class="metric-card"><div class="metric-label">Typical midpoint</div><div class="metric-value highlight">' + nccFmt(mid) + '</div></div>' +
+        '<div class="metric-card"><div class="metric-label">Net proceeds est.</div><div class="metric-value">' + nccFmt(price - mid) + '</div></div>';
+      document.getElementById('ncc-breakdown').innerHTML =
+        '<div class="breakdown-card"><div class="breakdown-title">Seller closing cost breakdown</div>' +
+        '<div class="breakdown-row"><span class="label">Agent commission (5–6%)</span><span class="amount">' + nccFmt(price * 0.055) + '</span></div>' +
+        '<div class="breakdown-row"><span class="label">Title &amp; escrow fees</span><span class="amount">' + nccFmt(price * 0.005) + '</span></div>' +
+        '<div class="breakdown-row"><span class="label">Transfer tax (~0.39%)</span><span class="amount">' + nccFmt(price * 0.0039) + '</span></div>' +
+        '<div class="breakdown-row"><span class="label">HOA resale package</span><span class="amount">$160–$285</span></div>' +
+        '<div class="breakdown-row"><span class="label">Recording &amp; misc fees</span><span class="amount">$200</span></div>' +
+        '<div class="breakdown-row"><span class="label">Prorated property taxes</span><span class="amount">' + nccFmt(price * 0.002) + '</span></div>' +
+        '<div class="breakdown-row total"><span class="label">Total estimate (mid-range)</span><span class="amount">' + nccFmt(mid) + '</span></div></div>';
+    }
+  }
+
+  document.getElementById('ncc-slider').addEventListener('input', nccUpdate);
+  nccUpdate();
+})();
+</script>
